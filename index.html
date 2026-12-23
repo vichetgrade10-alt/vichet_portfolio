@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Vichet Out | Portfolio</title>
+    <meta
+      name="description"
+      content="Vichet Out - Digital Business student at CADT. Business Analytics, FinTech, Digital Economy."
+    />
+    <meta name="theme-color" content="#c8102e" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vichet Out | Portfolio" />
+    <meta
+      property="og:description"
+      content="Digital Business student at CADT turning data into clear visuals and smarter decisions."
+    />
+
+    <!-- Apply the saved / system theme before first paint to avoid a flash -->
+    <script>
+      try {
+        var saved = localStorage.getItem('theme')
+        var dark = window.matchMedia('(prefers-color-scheme: dark)').matches
+        document.documentElement.dataset.theme = saved || (dark ? 'dark' : 'light')
+      } catch (e) {
+        document.documentElement.dataset.theme = 'light'
+      }
+    </script>
+
+    <!-- Play the short intro once per browser session (skipped for reduced-motion visitors) -->
+    <script>
+      try {
+        var seen = sessionStorage.getItem('intro-seen')
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        if (!seen && !calm) document.documentElement.dataset.intro = 'on'
+      } catch (e) {}
+    </script>
+    <style>
+      html[data-intro='on'],
+      html[data-intro='on'] body {
+        background: #0b1226;
+      }
+    </style>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;800&family=Playfair+Display:ital@1&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

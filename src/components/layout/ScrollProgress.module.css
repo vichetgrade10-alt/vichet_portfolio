@@ -1,0 +1,10 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: var(--z-progress);
+  height: 3px;
+  background: linear-gradient(90deg, var(--red), var(--navy));
+  transform: scaleX(var(--progress, 0));
+  transform-origin: left;
+  pointer-events: none;
+}

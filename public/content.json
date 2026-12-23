@@ -1,0 +1,282 @@
+{
+  "projects": [
+    {
+      "id": "churn-prediction",
+      "title": "Customer Churn Prediction",
+      "category": "Machine Learning",
+      "description": "Final Machine Learning team project on the IBM Telco dataset (7,043 customers): five classifiers compared (Logistic Regression, Decision Tree, Random Forest, SVM, KNN), with Logistic Regression chosen for its recall of 0.79 and ROC-AUC of 0.84. Shipped as a Streamlit app that scores one customer or a whole CSV. My part: the KNN model, encoding, the train/test split, and the demo app and presentation.",
+      "tags": [
+        "Python",
+        "scikit-learn",
+        "Machine Learning",
+        "Streamlit"
+      ],
+      "images": [
+        "/assets/churn-prediction-app-DpJ6aXx1.webp"
+      ],
+      "links": [
+        {
+          "label": "View on GitHub",
+          "href": "https://github.com/teavpitouever-dotcom/Customer-Churn-Prediction-Group-4"
+        }
+      ]
+    },
+    {
+      "id": "techvault-fpa",
+      "title": "TechVault FP&A Analytics & Stress Testing",
+      "category": "Financial Analytics",
+      "description": "Corporate FP&A case study (Excel → PostgreSQL → Power BI) on a modeled company, 2023–2025: actual vs budget P&L, a net-income variance bridge, department and account drivers, and a cost-shock stress test (+10% costs cuts 2025 net income from $51.1M to $40.9M). Built with demonstration data.",
+      "tags": [
+        "Power BI",
+        "DAX",
+        "PostgreSQL",
+        "Excel",
+        "Financial Analytics"
+      ],
+      "images": [
+        "/assets/techvault-pnl-overview-BgAF-eCm.webp",
+        "/assets/techvault-scenario-stress-test--fB9QqQ7.webp"
+      ],
+      "dashboard": "techvault-fpa",
+      "links": [
+        {
+          "label": "Open dashboard"
+        },
+        {
+          "label": "View on GitHub",
+          "href": "https://github.com/vichetgrade10-alt/Financial-Project"
+        }
+      ]
+    },
+    {
+      "id": "ev-adoption",
+      "title": "EV Sales & Adoption Dashboard",
+      "category": "Data Visualization",
+      "description": "Interactive dashboard analysing 531 electric-vehicle sales records from 2023 across 6 regions and 9 brands: revenue trends, brand and model performance, customer segments and battery analysis. Originally built in Power BI, recreated here so you can filter and explore it live.",
+      "tags": [
+        "Power BI",
+        "DAX",
+        "Data Visualization",
+        "Business Analytics"
+      ],
+      "dashboard": "ev-adoption",
+      "links": [
+        {
+          "label": "Open dashboard"
+        }
+      ],
+      "summary": {
+        "records": 531,
+        "regions": 6,
+        "brands": 9,
+        "revenue": 2611862520,
+        "units": 121005,
+        "avgDiscount": 9.01,
+        "revenuePerUnit": 21584.75,
+        "topModel": "Leaf",
+        "topModelUnits": 12495,
+        "monthlyRevenue": [
+          265943621,
+          255451868,
+          163426433,
+          148260826,
+          214375845,
+          285006287,
+          266170092,
+          202597039,
+          264852779,
+          203483509,
+          148785772,
+          193508449
+        ]
+      }
+    },
+    {
+      "id": "kravan",
+      "title": "Data Visualize on Kravan Perfume Shop",
+      "category": "Data Visualization",
+      "description": "A data visualization project that turns Kravan Perfume Shop’s business data into clear charts and insights.",
+      "tags": [
+        "Data Visualization",
+        "Business Analytics"
+      ],
+      "links": []
+    }
+  ],
+  "education": [
+    {
+      "school": "Cambodia Academy of Digital Technology",
+      "short": "CADT",
+      "degree": "Bachelor in Digital Business",
+      "focus": "Specialized in E-Commerce",
+      "period": "Jan 2026 – Present",
+      "current": true,
+      "skills": [
+        "Microsoft Power BI",
+        "Finance"
+      ],
+      "photoInterval": 4500,
+      "photos": [
+        {
+          "src": "/assets/cadt-1-CeUjdhix.webp",
+          "width": 1280,
+          "height": 720,
+          "alt": "Selfie with a friend in front of the LifeGoods project poster at CADT",
+          "focus": "50% 30%"
+        },
+        {
+          "src": "/assets/cadt-2-BqKGqXsn.webp",
+          "width": 1280,
+          "height": 853,
+          "alt": "Group photo with students next to their project posters at a CADT showcase",
+          "focus": "50% 35%"
+        },
+        {
+          "src": "/assets/cadt-3-BzLxtv5p.webp",
+          "width": 1242,
+          "height": 928,
+          "alt": "Panel discussion on stage at the CODE-C 2026 Cambodia Developer Conference at CADT",
+          "focus": "50% 50%"
+        }
+      ]
+    },
+    {
+      "school": "Buriram Rajabhat University",
+      "short": "BRU",
+      "degree": "Bachelor of Business Administration",
+      "focus": "Business Computer",
+      "period": "Jun 2024 – Dec 2025",
+      "skills": [
+        "Statistical Data Analysis"
+      ],
+      "photoInterval": 5000,
+      "photos": [
+        {
+          "src": "/assets/bru-1-dZeemApd.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Three friends cheering and holding their certificates in front of the ceremony screen",
+          "focus": "50% 50%"
+        },
+        {
+          "src": "/assets/bru-2-Bgl9icPw.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Receiving a certificate on stage from a man in a dark suit",
+          "focus": "55% 50%"
+        },
+        {
+          "src": "/assets/bru-3-CyoqtjST.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Group photo of certificate holders and guests on stage at the ceremony hall",
+          "focus": "50% 60%"
+        },
+        {
+          "src": "/assets/bru-6-Cg5QJW5l.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Sitting on the floor with classmates and a Business Computer sign",
+          "focus": "40% 50%"
+        }
+      ]
+    },
+    {
+      "school": "Preah Kosomak High School",
+      "short": "PKS",
+      "degree": "High School Diploma",
+      "focus": "Science",
+      "period": "Nov 2020 – Nov 2023",
+      "grade": "A",
+      "photos": [
+        {
+          "src": "/assets/pks-1-mmMNkR8f.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Selfie with two friends seated in a large ceremony hall",
+          "focus": "50% 50%"
+        },
+        {
+          "src": "/assets/pks-2-Bdtg5r-M.webp",
+          "width": 1050,
+          "height": 1400,
+          "alt": "Standing with a woman in a white lace blouse, holding a gift box, in front of the ceremony stage",
+          "focus": "50% 22%"
+        },
+        {
+          "src": "/assets/pks-3-CcnEUbyH.webp",
+          "width": 1280,
+          "height": 960,
+          "alt": "Selfie in a packed hall of students in white shirts",
+          "focus": "50% 50%"
+        },
+        {
+          "src": "/assets/pks-4-CNI0hZMq.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Receiving a gift box at a long table from a man in a white shirt",
+          "focus": "70% 40%"
+        },
+        {
+          "src": "/assets/pks-5-7DiT9EzX.webp",
+          "width": 960,
+          "height": 1280,
+          "alt": "Standing with a woman in a white lace blouse, holding a gift box, at the ceremony",
+          "focus": "50% 25%"
+        }
+      ]
+    }
+  ],
+  "achievements": [
+    {
+      "type": "competition",
+      "title": "DigiSafe Innovathon",
+      "date": "Nov 2026",
+      "text": "Joined the DigiSafe Innovathon onboarding and orientation on 29 November 2026, then worked in teams on challenges around digital literacy, digital ethics and digital security.",
+      "link": "https://lnkd.in/p/g_yxN6jd",
+      "linkLabel": "View LinkedIn post",
+      "photos": [
+        {
+          "src": "/assets/digisafe-pair-discussion-D3gznG1X.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Talking through ideas with a teammate at a workshop table, sticky notes in hand",
+          "focus": "55% 40%"
+        },
+        {
+          "src": "/assets/digisafe-group-work-BUT8ywSm.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Teammates gathered around a table, writing ideas on a flip-chart sheet",
+          "focus": "50% 55%"
+        },
+        {
+          "src": "/assets/digisafe-workshop-room-Badjqdk4.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Group photo of all the participants and organisers in the workshop room",
+          "focus": "50% 50%"
+        },
+        {
+          "src": "/assets/digisafe-onboarding-BPoJNWx-.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Group photo in front of the DigiSafe Innovathon Onboarding & Orientation screen",
+          "focus": "50% 50%"
+        },
+        {
+          "src": "/assets/digisafe-speaking-DBg_0nLp.webp",
+          "width": 1400,
+          "height": 933,
+          "alt": "Standing to share my team’s ideas into a microphone",
+          "focus": "60% 35%"
+        }
+      ]
+    }
+  ],
+  "about": [
+    "I’m a third-year Digital Business student at CADT, interested in Business Analytics, FinTech, and the evolving Digital Economy.",
+    "I enjoy working with data and turning complex information into clear visualizations and insights that support better business decisions.",
+    "I’m always eager to learn new technologies and gain practical experience, with the goal of contributing to Cambodia’s digital transformation through meaningful solutions."
+  ]
+}

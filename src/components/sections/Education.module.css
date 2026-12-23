@@ -1,0 +1,254 @@
+/* ── Education timeline: one silk thread with a node per school ── */
+.timeline {
+  --rail: 56px;
+  position: relative;
+  z-index: var(--z-content);
+  display: grid;
+  gap: var(--space-5);
+  max-width: 860px;
+  margin: 0;
+  padding: 0 0 0 var(--rail);
+  list-style: none;
+}
+.timeline::before {
+  content: '';
+  position: absolute;
+  top: 24px;
+  bottom: 24px;
+  left: 19px;
+  width: 2px;
+  border-radius: 2px;
+  background: linear-gradient(var(--red), color-mix(in srgb, var(--red) 15%, var(--line)));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 1.6s var(--ease) 0.2s;
+}
+.drawn::before {
+  transform: scaleY(1);
+}
+
+.item {
+  position: relative;
+  margin: 0;
+}
+.node {
+  position: absolute;
+  top: 26px;
+  left: calc(var(--rail) * -1);
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  background: var(--card-solid);
+  color: var(--red);
+  box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--red) 70%, transparent);
+}
+.nodeNow {
+  background: var(--red);
+  color: #fff;
+}
+.nodeNow::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  animation: ping 2.4s var(--ease) infinite;
+}
+
+.card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-4);
+  align-items: start;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  transition:
+    transform 0.35s var(--ease),
+    border-color 0.35s var(--ease);
+}
+.card:hover {
+  transform: translateY(-3px);
+  border-color: var(--red);
+}
+.cardNow {
+  background:
+    radial-gradient(
+      420px circle at 100% 0,
+      color-mix(in srgb, var(--red) 10%, transparent),
+      transparent 65%
+    ),
+    var(--card);
+}
+
+/* a card with photos gets a small third column for the slideshow */
+.cardPhotos {
+  grid-template-columns: auto 1fr 210px;
+}
+.photos {
+  align-self: center;
+}
+
+.mono {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(145deg, var(--navy), color-mix(in srgb, var(--red) 55%, var(--navy)));
+  color: #fff;
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  letter-spacing: 0.04em;
+}
+
+.body {
+  min-width: 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-3);
+  align-items: center;
+}
+.period {
+  color: var(--red);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.now {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--red) 12%, transparent);
+  color: var(--red);
+  font-size: 0.66rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: blink 1.6s ease-in-out infinite;
+}
+
+.school {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.1rem, 2.4vw, 1.4rem);
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+}
+.degree {
+  margin: 0;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+.focus {
+  margin: 2px 0 0;
+  color: var(--mut);
+  font-size: 0.92rem;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.tag {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ink) 4%, var(--card-solid));
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+.grade {
+  border-color: color-mix(in srgb, var(--red) 40%, var(--line));
+  color: var(--red);
+}
+
+@keyframes ping {
+  0% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+@keyframes blink {
+  50% {
+    opacity: 0.25;
+  }
+}
+
+@media (max-width: 760px) {
+  .cardPhotos {
+    grid-template-columns: auto 1fr;
+  }
+  .photos {
+    grid-column: 1 / -1;
+    width: min(100%, 300px);
+  }
+}
+
+@media (max-width: 560px) {
+  .timeline {
+    --rail: 40px;
+  }
+  .timeline::before {
+    left: 13px;
+  }
+  .node {
+    top: 22px;
+    width: 28px;
+    height: 28px;
+  }
+  .node svg {
+    width: 13px;
+    height: 13px;
+  }
+  .card {
+    grid-template-columns: 1fr;
+    padding: var(--space-4);
+  }
+  .mono {
+    width: 48px;
+    height: 48px;
+    font-size: 0.7rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline::before {
+    transform: none;
+    transition: none;
+  }
+  .nodeNow::after,
+  .dot {
+    animation: none;
+  }
+}

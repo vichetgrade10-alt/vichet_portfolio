@@ -1,0 +1,32 @@
+.card {
+  grid-column: span var(--span, 6);
+  min-width: 0;
+  padding: var(--space-4) var(--space-5) var(--space-5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: var(--card-solid);
+}
+.header {
+  margin-bottom: var(--space-3);
+}
+.title {
+  font-family: var(--font-body);
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.subtitle {
+  margin-top: 2px;
+  color: var(--mut);
+  font-size: 0.74rem;
+}
+.body {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .card {
+    grid-column: 1 / -1;
+  }
+}

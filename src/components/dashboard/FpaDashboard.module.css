@@ -1,0 +1,249 @@
+/* Tables, notes and the cost-shock control used by the FP&A dashboard */
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.76rem;
+  font-variant-numeric: tabular-nums;
+}
+.table thead th {
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--line);
+  color: var(--mut);
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-align: right;
+  text-transform: uppercase;
+}
+.table thead th:first-child,
+.table tbody th {
+  text-align: left;
+}
+.table tbody th {
+  padding: 8px 6px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.table td {
+  padding: 8px 6px;
+  text-align: right;
+  white-space: nowrap;
+}
+.table tbody tr {
+  border-bottom: 1px solid color-mix(in srgb, var(--line) 55%, transparent);
+}
+.table tbody tr:last-child {
+  border-bottom: 0;
+}
+.total th,
+.total td {
+  font-weight: 800;
+  background: color-mix(in srgb, var(--line) 22%, transparent);
+}
+.good {
+  color: #0f8a80;
+}
+.bad {
+  color: var(--red);
+}
+:global([data-theme='dark']) .good {
+  color: #3ed1c4;
+}
+
+/* variance column with an inline bar, like the Power BI table */
+.dataBar {
+  position: relative;
+}
+.dataBar::before {
+  content: '';
+  position: absolute;
+  inset: 6px auto 6px 4px;
+  width: calc(var(--w) - 8px);
+  max-width: calc(100% - 8px);
+  background: color-mix(in srgb, #38a3e8 38%, transparent);
+  border-radius: 0 3px 3px 0;
+}
+.dataBar span {
+  position: relative;
+}
+
+.legend {
+  display: flex;
+  gap: var(--space-4);
+  margin: var(--space-2) 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--mut);
+  font-size: 0.74rem;
+}
+.legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend i,
+.note i {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.note {
+  display: flex;
+  gap: var(--space-2);
+  align-items: flex-start;
+  margin: var(--space-3) 0 0;
+  color: var(--mut);
+  font-size: 0.78rem;
+  line-height: 1.55;
+}
+.note i {
+  margin-top: 5px;
+}
+.insights {
+  display: grid;
+  gap: var(--space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86rem;
+  line-height: 1.6;
+}
+.insights li {
+  padding-left: var(--space-4);
+  border-left: 3px solid var(--red);
+}
+
+/* cost-shock slider card */
+.control {
+  grid-column: 1 / -1;
+  padding: var(--space-4) var(--space-5);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-md);
+  background: var(--card-solid);
+}
+.controlHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+.controlHead label {
+  color: var(--red);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.shockValue {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+.range {
+  width: 100%;
+  margin: var(--space-3) 0;
+  accent-color: var(--red);
+  cursor: pointer;
+}
+.presets {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.preset {
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  font-size: 0.74rem;
+  font-weight: 700;
+  transition:
+    background-color 0.2s,
+    border-color 0.2s,
+    color 0.2s;
+}
+.preset:hover {
+  border-color: var(--red);
+}
+.presetOn {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff;
+}
+.controlHint {
+  margin-left: auto;
+  color: var(--mut);
+  font-size: 0.72rem;
+}
+
+.kpis4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+/* keep the big numbers on one line, even in the narrow five-up row */
+.kpiFit strong {
+  overflow-wrap: normal;
+  white-space: nowrap;
+}
+.kpis5 strong {
+  font-size: clamp(1.1rem, 1.9vw, 1.5rem);
+}
+
+/* department exposure grid */
+.matrix {
+  min-width: 720px;
+  border-collapse: separate;
+  border-spacing: 2px;
+}
+.matrix tbody tr {
+  border-bottom: 0;
+}
+.matrix td {
+  border-radius: 4px;
+  transition: background-color 0.3s;
+}
+.matrix thead th,
+.matrix tbody th {
+  white-space: nowrap;
+}
+.matrix thead th button {
+  padding: 2px 4px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+}
+.matrix thead th button:hover {
+  color: var(--red);
+}
+.selectedCol {
+  font-weight: 800;
+  border-right: 2px solid var(--line);
+}
+.activeCol {
+  box-shadow: inset 0 0 0 2px var(--red);
+  border-radius: 4px;
+}
+.matrix .total th,
+.matrix .total td {
+  background: color-mix(in srgb, var(--line) 30%, transparent);
+}
+
+@media (max-width: 900px) {
+  .kpis4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .controlHint {
+    flex-basis: 100%;
+    margin: var(--space-2) 0 0;
+  }
+}

@@ -1,0 +1,83 @@
+/* `section.` raises specificity above Section's own padding rule, regardless of CSS load order */
+section.contact {
+  padding-top: calc(var(--space-9) + 64px); /* leaves room for the spider thread */
+  text-align: center;
+}
+
+.lead {
+  max-width: 44ch;
+  margin: calc(var(--space-4) * -1) auto var(--space-5);
+  color: var(--mut);
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-5);
+  padding: 0;
+  list-style: none;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border: 1px solid color-mix(in srgb, #1fa968 45%, var(--line));
+  border-radius: 999px;
+  background: color-mix(in srgb, #1fa968 10%, var(--card-solid));
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #1fa968;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}
+
+/* the dangling spider thread */
+.thread {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 2px;
+  height: 80px;
+  background: linear-gradient(var(--mut), color-mix(in srgb, var(--mut) 60%, transparent));
+  transform-origin: top;
+  animation: dangle 3.4s ease-in-out infinite;
+}
+.hang {
+  position: absolute;
+  max-width: none; /* the thread is 2px wide - don't let the global svg rule shrink the spider */
+  bottom: -34px;
+  left: -23px;
+}
+
+.contact :is(h2) {
+  margin-top: var(--space-5);
+}
+
+@keyframes dangle {
+  0%,
+  100% {
+    transform: rotate(-7deg);
+  }
+  50% {
+    transform: rotate(7deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thread {
+    animation: none;
+  }
+}

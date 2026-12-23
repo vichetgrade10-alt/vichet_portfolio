@@ -1,0 +1,22 @@
+/* Full-viewport-width layer behind the hero, so the web never gets cut off by the 1200px container. */
+.canvas {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  z-index: var(--z-web);
+  width: 100vw;
+  height: 100%;
+  color: var(--mut);
+  pointer-events: none;
+  transform: translateX(-50%);
+  /* fade the web out at the top and bottom edges of the hero */
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0,
+    #000 14%,
+    #000 78%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(to bottom, transparent 0, #000 14%, #000 78%, transparent 100%);
+}

@@ -1,0 +1,229 @@
+/* ── Toolkit cards (Data Analysis, Business & Finance) ── */
+.toolkits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 460px), 1fr));
+  gap: var(--space-5);
+  align-items: stretch;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.toolkit {
+  position: relative;
+  z-index: var(--z-content);
+  display: flex;
+  margin: 0;
+  opacity: 0;
+  transform: translateY(30px) scale(0.96);
+  filter: blur(6px);
+  transition:
+    opacity 0.9s var(--ease),
+    transform 0.9s var(--ease),
+    filter 0.9s var(--ease);
+}
+.wide {
+  grid-column: 1 / -1;
+}
+.toolIn {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+.toolkitInner {
+  flex: 1;
+  --rx: 0deg;
+  --ry: 0deg;
+  --mx: 50%;
+  --my: 50%;
+  position: relative;
+  overflow: hidden;
+  padding: var(--space-5);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(
+      420px circle at var(--mx) var(--my),
+      color-mix(in srgb, var(--red) 10%, transparent),
+      transparent 60%
+    ),
+    var(--card);
+  backdrop-filter: blur(6px);
+  box-shadow: var(--shadow);
+  transform: perspective(1000px) rotateX(var(--rx)) rotateY(var(--ry));
+  transition: transform 0.25s var(--ease);
+}
+/* light band that sweeps across the card every few seconds */
+.shine {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgb(255 255 255 / 0.55) 50%,
+    transparent 60%
+  );
+  transform: translateX(-120%);
+  pointer-events: none;
+}
+.toolIn .shine {
+  animation: sweep 5.5s var(--ease) 1.2s infinite;
+}
+.kicker {
+  position: relative;
+  color: var(--red);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+.toolkitTitle {
+  position: relative;
+  margin: 4px 0 var(--space-2);
+  background: linear-gradient(90deg, var(--ink) 0 40%, var(--red) 50%, var(--ink) 60% 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+.toolIn .toolkitTitle {
+  animation: ink 4.5s ease-in-out 1s infinite;
+}
+.toolkitText {
+  position: relative;
+  margin: 0 0 var(--space-4);
+  color: var(--mut);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.chips {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px 5px 6px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card-solid);
+  font-size: 0.82rem;
+  font-weight: 600;
+  opacity: 0;
+  transform: translateY(14px) scale(0.7);
+  transition:
+    border-color 0.25s,
+    box-shadow 0.25s;
+}
+.toolIn .chip {
+  animation:
+    chip-in 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) calc(var(--i) * 80ms + 500ms) forwards,
+    bob 4s ease-in-out calc(var(--i) * 260ms + 1.6s) infinite;
+}
+.chip:hover {
+  border-color: var(--red);
+  box-shadow: 0 8px 18px -8px rgb(200 16 46 / 0.5);
+}
+.mark {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: var(--hue);
+  color: #fff;
+  font-size: 0.58rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  transition: transform 0.4s var(--ease);
+}
+.logo {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  transition: transform 0.4s var(--ease);
+}
+.chip:hover .logo {
+  transform: rotate(-10deg) scale(1.15);
+}
+.chip:hover .mark {
+  transform: rotate(-12deg) scale(1.15);
+}
+
+/* Data Analysis chips: soft panel, bordered, with full-colour logos */
+.chipLogo {
+  gap: 10px;
+  padding: 8px 16px 8px 10px;
+  border-color: color-mix(in srgb, var(--ink) 12%, var(--card-solid));
+  border-radius: var(--radius-sm);
+  background: color-mix(in srgb, var(--ink) 4%, var(--card-solid));
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.dataLogo {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  transition: transform 0.4s var(--ease);
+}
+.chip:hover .dataLogo {
+  transform: rotate(-8deg) scale(1.12);
+}
+
+@keyframes sweep {
+  0% {
+    transform: translateX(-120%);
+  }
+  35%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes ink {
+  0% {
+    background-position: 100% 0;
+  }
+  45%,
+  100% {
+    background-position: 0 0;
+  }
+}
+@keyframes chip-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toolkit,
+  .chip {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    animation: none !important;
+  }
+  .shine,
+  .toolkitTitle {
+    animation: none !important;
+  }
+}

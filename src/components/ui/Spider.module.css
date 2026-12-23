@@ -1,0 +1,52 @@
+.spider {
+  overflow: visible;
+  color: var(--navy);
+}
+
+.legs {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 40px 44px;
+}
+.l {
+  animation: wiggle-l var(--walk-speed, 1.3s) ease-in-out infinite alternate;
+}
+.r {
+  animation: wiggle-r var(--walk-speed, 1.3s) ease-in-out infinite alternate;
+}
+
+.body {
+  fill: currentColor;
+}
+.mark {
+  fill: var(--red);
+}
+.eye {
+  fill: #fff;
+}
+.pupil {
+  fill: #111;
+  /* --ex / --ey are set by useEyeTracking */
+  transform: translate(calc(var(--ex, 0) * 1px), calc(var(--ey, 0) * 1px));
+  transition: transform 0.15s ease-out;
+}
+
+@keyframes wiggle-l {
+  from {
+    transform: rotate(-5deg);
+  }
+  to {
+    transform: rotate(4deg);
+  }
+}
+@keyframes wiggle-r {
+  from {
+    transform: rotate(5deg);
+  }
+  to {
+    transform: rotate(-4deg);
+  }
+}

@@ -1,0 +1,35 @@
+.tooltip {
+  min-width: 140px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  background: var(--card-solid);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+.heading {
+  margin-bottom: 6px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 0;
+}
+.swatch {
+  flex: none;
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.name {
+  flex: 1;
+  color: var(--mut);
+}
+.row strong {
+  font-variant-numeric: tabular-nums;
+}

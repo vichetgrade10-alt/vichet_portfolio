@@ -1,0 +1,28 @@
+.layer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-burst);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.burst {
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  color: var(--red);
+  stroke-width: 1.4;
+  transform: translate(-50%, -50%);
+  animation: burst 0.8s var(--ease) forwards;
+}
+
+@keyframes burst {
+  from {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.15) rotate(calc(var(--rotation) * -1));
+  }
+  to {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.15) rotate(var(--rotation));
+  }
+}

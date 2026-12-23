@@ -1,0 +1,52 @@
+.divider {
+  position: relative;
+  width: 100%;
+  height: 80px;
+  color: var(--mut);
+}
+.flip {
+  transform: scaleX(-1);
+}
+.divider svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible; /* the second strand dips slightly outside the 80px box */
+}
+
+.strand {
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.55;
+  transition: stroke-dashoffset 1.8s var(--ease);
+}
+.second {
+  stroke: var(--red);
+  stroke-width: 1;
+  opacity: 0.45;
+  transition-delay: 0.25s;
+}
+.in .strand {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .strand {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* the little spider that walks along the strand (positioned from JavaScript) */
+.walker {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform;
+}
+.walker svg {
+  --walk-speed: 0.35s;
+}

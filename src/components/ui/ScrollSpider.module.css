@@ -1,0 +1,115 @@
+.wrap {
+  position: fixed;
+  top: 0;
+  right: 1vw;
+  z-index: var(--z-spider);
+  width: 58px;
+  pointer-events: none; /* only the spider itself is clickable */
+}
+
+.sway {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: top center;
+  animation: sway 4.2s ease-in-out infinite;
+}
+.climb {
+  animation: climb 1.5s cubic-bezier(0.45, 0, 0.25, 1);
+}
+
+.thread {
+  width: 2px;
+  height: calc(80px + var(--progress, 0) * 50vh);
+  background: linear-gradient(var(--line), var(--mut));
+  transition: height 0.6s var(--ease);
+}
+
+.hit {
+  margin-top: -13px; /* tuck the head under the thread */
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  line-height: 0;
+  cursor: pointer;
+  pointer-events: auto;
+}
+.spider {
+  filter: drop-shadow(0 6px 6px rgb(0 0 0 / 0.25));
+  transition: transform 0.3s var(--ease);
+}
+.hit:hover .spider,
+.hit:focus-visible .spider {
+  transform: scale(1.18) rotate(-6deg);
+}
+
+/* little speech bubble on hover */
+.bubble {
+  position: absolute;
+  right: calc(100% + 6px);
+  bottom: 18px;
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  border-radius: 12px 12px 2px 12px;
+  background: var(--card-solid);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font-size: 0.7rem;
+  font-weight: 800;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(8px);
+  transition:
+    opacity 0.25s,
+    transform 0.25s var(--ease);
+  pointer-events: none;
+}
+.hit:hover ~ .bubble,
+.hit:focus-visible ~ .bubble {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+/* zips up out of the screen, waits, then drops back and settles with a bounce */
+@keyframes climb {
+  0% {
+    transform: translateY(0);
+  }
+  30%,
+  42% {
+    transform: translateY(-115%);
+  }
+  72% {
+    transform: translateY(7%);
+  }
+  86% {
+    transform: translateY(-3%);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .wrap {
+    display: none; /* keep small screens uncluttered */
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sway,
+  .climb {
+    animation: none;
+  }
+}

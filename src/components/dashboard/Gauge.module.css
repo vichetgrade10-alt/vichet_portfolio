@@ -1,0 +1,50 @@
+.gauge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  padding: var(--space-3) var(--space-4) var(--space-2);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--red);
+  border-radius: var(--radius-md);
+  background: var(--card-solid);
+}
+.label {
+  align-self: flex-start;
+  color: var(--mut);
+  font-size: 0.64rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.gauge svg {
+  width: 100%;
+  max-width: 220px;
+}
+.track,
+.fill {
+  fill: none;
+  stroke-width: 14;
+  stroke-linecap: round;
+}
+.track {
+  stroke: var(--line);
+}
+.fill {
+  stroke: var(--red);
+  transition: stroke-dasharray 0.9s var(--ease);
+}
+.tick {
+  stroke: var(--ink);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+.value {
+  fill: var(--ink);
+  font-family: var(--font-display);
+  font-size: 20px;
+}
+.limit {
+  fill: var(--mut);
+  font-size: 9px;
+}

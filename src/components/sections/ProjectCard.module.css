@@ -1,0 +1,193 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: 26px;
+  background: var(--card-solid);
+  box-shadow: var(--shadow);
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s var(--ease),
+    border-color 0.25s;
+}
+.card:hover {
+  border-color: var(--red);
+  box-shadow: 0 26px 46px -22px rgb(200 16 46 / 0.45);
+  transform: perspective(1000px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px);
+  background:
+    radial-gradient(circle at var(--mx, 50%) var(--my, 0%), rgb(200 16 46 / 0.10), transparent 55%),
+    var(--card-solid);
+}
+.clickable {
+  cursor: pointer;
+}
+
+/* thumbnail inside a dashed frame */
+.media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  margin-bottom: var(--space-4);
+  overflow: hidden;
+  border: 1px dashed color-mix(in srgb, var(--red) 55%, var(--line));
+  border-radius: 18px;
+  background: var(--bg-soft);
+}
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* screenshots of dashboards: show all of it, don't crop */
+  opacity: 0;
+  transition:
+    opacity 0.5s var(--ease),
+    transform 0.8s var(--ease);
+}
+.shot.active {
+  opacity: 1;
+}
+.card:hover .shot.active {
+  transform: scale(1.05);
+}
+.nav {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgb(20 26 46 / 0.75);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    background-color 0.25s,
+    transform 0.25s var(--ease);
+}
+.nav:hover {
+  background: var(--red);
+  transform: translateY(-50%) scale(1.1);
+}
+.prev {
+  left: 10px;
+}
+.prev svg {
+  transform: scaleX(-1);
+}
+.next {
+  right: 10px;
+}
+
+.live {
+  display: grid;
+  align-content: center;
+  gap: var(--space-2);
+  height: 100%;
+  padding: var(--space-3) var(--space-4);
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+}
+.stats dt {
+  color: var(--mut);
+  font-size: 0.56rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.stats dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+.live svg {
+  height: 60px;
+}
+.live circle {
+  display: none;
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background:
+    radial-gradient(circle, color-mix(in srgb, var(--red) 25%, transparent) 1.5px, transparent 2px)
+      0 0 / 14px 14px,
+    var(--bg-soft);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 3rem;
+  opacity: 0.85;
+}
+
+.title {
+  margin-bottom: var(--space-2);
+  font-size: 1.1rem;
+  line-height: 1.25;
+}
+.description {
+  margin-bottom: var(--space-4);
+  color: var(--mut);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: auto 0 var(--space-4);
+  padding: 0;
+  list-style: none;
+}
+.tags li {
+  padding: 5px 13px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--red) 9%, var(--bg-soft));
+  color: var(--ink);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-4);
+}
+.links a,
+.links button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--red);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 2px;
+  transition: background-size 0.3s var(--ease);
+}
+.links a:hover,
+.links button:hover {
+  background-size: 100% 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card:hover {
+    transform: none;
+  }
+}

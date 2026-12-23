@@ -1,0 +1,22 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(32px) scale(0.97);
+  filter: blur(5px);
+  transition:
+    opacity 0.9s var(--ease) var(--delay, 0ms),
+    transform 0.9s var(--ease) var(--delay, 0ms),
+    filter 0.9s var(--ease) var(--delay, 0ms);
+}
+.in {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

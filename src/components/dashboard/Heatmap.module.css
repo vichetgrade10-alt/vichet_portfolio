@@ -1,0 +1,45 @@
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: 0.74rem;
+  font-variant-numeric: tabular-nums;
+}
+.table thead th {
+  padding: 6px 8px;
+  color: var(--mut);
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-align: right;
+  text-transform: uppercase;
+}
+.table thead th:first-child,
+.table tbody th {
+  text-align: left;
+}
+.table tbody th {
+  padding: 6px 8px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.cell {
+  padding: 7px 8px;
+  border-radius: 5px;
+  /* the stronger the revenue, the stronger the red */
+  background: color-mix(in srgb, var(--red) calc(var(--v) * 88%), var(--bg-soft));
+  text-align: right;
+  transition: transform 0.2s var(--ease);
+}
+.cell[data-strong='true'] {
+  color: #fff;
+  font-weight: 700;
+}
+.cell:hover {
+  transform: scale(1.06);
+  outline: 1px solid var(--ink);
+}

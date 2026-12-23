@@ -1,0 +1,85 @@
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 13px 22px;
+  border: 2px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease),
+    box-shadow 0.25s var(--ease),
+    background-color 0.25s,
+    color 0.25s;
+}
+.btn svg {
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.btn:hover svg {
+  transform: translateX(3px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.primary {
+  background: var(--red);
+  color: #fff;
+  box-shadow: 0 8px 20px -8px var(--red);
+}
+.primary:hover {
+  background: var(--red-deep);
+  box-shadow: 0 14px 26px -10px var(--red);
+}
+
+.secondary {
+  background: var(--navy);
+  color: #fff;
+}
+.secondary:hover {
+  box-shadow: 0 14px 26px -12px var(--navy);
+}
+
+.ghost {
+  border-color: var(--line);
+  background: transparent;
+  color: var(--ink);
+}
+.ghost:hover {
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* attention ring for the main call-to-action */
+.pulse::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--red);
+  opacity: 0;
+  animation: ring 2.4s ease-out infinite;
+  pointer-events: none;
+}
+@keyframes ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.25, 1.55);
+  }
+}
+
+.btn {
+  transition: translate 0.25s var(--ease), transform 0.25s var(--ease), box-shadow 0.25s;
+}
